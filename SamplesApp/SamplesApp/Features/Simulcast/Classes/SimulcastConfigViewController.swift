@@ -17,6 +17,15 @@ class SimulcastConfigViewController: UITableViewController {
   /// 映像ビットレートを選択するためのセルです。Main.storyboardから設定されていますので、詳細はそちらをご確認ください。
   @IBOutlet var videoBitRatePickerCell: VideoBitRatePickerTableViewCell!
 
+  /// カメラの解像度を選択するためのセルです。Main.storyboardから設定されていますので、詳細はそちらをご確認ください。
+  @IBOutlet var cameraResolutionPickerCell: CameraResolutionPickerTableViewCell!
+
+  /// 映像出力サイズを選択するためのセルです。Main.storyboardから設定されていますので、詳細はそちらをご確認ください。
+  @IBOutlet var videoOutputSizePickerCell: VideoOutputSizePickerTableViewCell!
+
+  /// フィットモードを選択するためのコントロールです。Main.storyboardから設定されていますので、詳細はそちらをご確認ください。
+  @IBOutlet var cameraFitModeSegmentedControl: UISegmentedControl!
+
   /// 接続時のカメラ有効設定を切り替えるためのコントロールです。Main.storyboardから設定されていますので、詳細はそちらをご確認ください。
   @IBOutlet var cameraEnabledOnConnectSegmentedControl: UISegmentedControl!
 
@@ -45,9 +54,20 @@ class SimulcastConfigViewController: UITableViewController {
     // まず最初にタップされた行の選択状態を解除します。
     tableView.deselectRow(at: indexPath, animated: true)
 
-    if indexPath.section == 1, indexPath.row == 1 {
-      videoBitRatePickerCell.focusPicker()
-      return
+    if indexPath.section == 1 {
+      switch indexPath.row {
+      case 1:
+        videoBitRatePickerCell.focusPicker()
+        return
+      case 4:
+        cameraResolutionPickerCell.focusPicker()
+        return
+      case 5:
+        videoOutputSizePickerCell.focusPicker()
+        return
+      default:
+        break
+      }
     }
 
     // 選択された行が「接続」ボタンでない限り無視します。
@@ -83,6 +103,23 @@ class SimulcastConfigViewController: UITableViewController {
     // 開始時マイク有効の入力値を configuration に渡します
     configuration.initialMicrophoneEnabled =
       microphoneEnabledOnConnectSegmentedControl.selectedSegmentIndex == 0
+
+    // 解像度はカメラの取得フォーマット、映像出力サイズは送信するフレームのサイズを指定します。
+    configuration.cameraSettings.resolution = cameraResolutionPickerCell.selectedResolution
+    // 映像出力サイズを指定しない場合は width / height を未指定のままにします。
+    if let outputSize = videoOutputSizePickerCell.selectedOutputSize {
+      configuration.cameraSettings.width = outputSize.width
+      configuration.cameraSettings.height = outputSize.height
+    }
+    // フィットモードは映像出力サイズを指定したときだけ使われます。
+    switch cameraFitModeSegmentedControl.selectedSegmentIndex {
+    case 0:
+      configuration.cameraSettings.fitMode = .contain
+    case 1:
+      configuration.cameraSettings.fitMode = .cover
+    default:
+      fatalError()
+    }
 
     SoraSDKManager.shared.connect(configuration: configuration) { @Sendable [weak self] error in
       // SoraSDKManager のコールバックは任意のスレッドから呼ばれるため、MainActor へ束ねてから実行する

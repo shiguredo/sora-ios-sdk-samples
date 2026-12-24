@@ -27,7 +27,7 @@
         <scene sceneID="dP0-qG-ZjG">
             <objects>
                 <tableViewController id="XQ9-0y-Y6c" customClass="SimulcastConfigViewController" customModule="SamplesApp" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="18" sectionFooterHeight="18" id="ctw-eU-DZo">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="18" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="ctw-eU-DZo">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
@@ -98,7 +98,7 @@
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
-                            <tableViewSection headerTitle="映像コーデック" footerTitle="使用する映像コーデックを選択します。" id="fXu-bU-AWH">
+                            <tableViewSection headerTitle="配信設定" footerTitle="使用する映像コーデックを選択します。解像度はカメラの取得フォーマット、映像出力サイズは送信するフレームのサイズです。フィットモードは映像出力サイズを指定したときだけ使われます。" id="fXu-bU-AWH">
                                 <cells>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="KG5-jM-cSB">
                                         <rect key="frame" x="0.0" y="163" width="375" height="44"/>
@@ -224,6 +224,109 @@
                                                 <constraint firstItem="mLb-Sc-Mic" firstAttribute="leading" secondItem="mCv-Sc-Mic" secondAttribute="leadingMargin" id="mLd-Sc-Mic"/>
                                                 <constraint firstItem="mSc-Sc-Mic" firstAttribute="centerY" secondItem="mCv-Sc-Mic" secondAttribute="centerY" id="mSy-Sc-Mic"/>
                                                 <constraint firstItem="mSc-Sc-Mic" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="mLb-Sc-Mic" secondAttribute="trailing" id="mLg-Sc-Mic"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="SMC-Res-Cell" customClass="CameraResolutionPickerTableViewCell" customModule="SamplesApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="339" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="SMC-Res-Cell" id="SMC-Res-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="解像度" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SMC-Res-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="SMC-Res-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" placeholder="hd720p (1280x720)" textAlignment="right" minimumFontSize="12" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SMC-Res-Value">
+                                                    <rect key="frame" x="154" y="11" width="201" height="22"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="SMC-Res-Title" firstAttribute="leading" secondItem="SMC-Res-Cell-Content" secondAttribute="leading" constant="20" id="SMC-Res-Title-Leading"/>
+                                                <constraint firstItem="SMC-Res-Title" firstAttribute="centerY" secondItem="SMC-Res-Cell-Content" secondAttribute="centerY" id="SMC-Res-Title-CenterY"/>
+                                                <constraint firstItem="SMC-Res-Value" firstAttribute="leading" secondItem="SMC-Res-Title" secondAttribute="trailing" constant="12" id="SMC-Res-Value-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="SMC-Res-Value" secondAttribute="trailing" constant="20" id="SMC-Res-Value-Trailing"/>
+                                                <constraint firstItem="SMC-Res-Value" firstAttribute="centerY" secondItem="SMC-Res-Cell-Content" secondAttribute="centerY" id="SMC-Res-Value-CenterY"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="titleLabel" destination="SMC-Res-Title" id="SMC-Res-Title-Outlet"/>
+                                            <outlet property="valueTextField" destination="SMC-Res-Value" id="SMC-Res-Value-Outlet"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="SMC-Out-Cell" customClass="VideoOutputSizePickerTableViewCell" customModule="SamplesApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="383" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="SMC-Out-Cell" id="SMC-Out-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="映像出力サイズ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SMC-Out-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="SMC-Out-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" placeholder="指定しない" textAlignment="right" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="SMC-Out-Value">
+                                                    <rect key="frame" x="154" y="11" width="201" height="22"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="SMC-Out-Title" firstAttribute="leading" secondItem="SMC-Out-Cell-Content" secondAttribute="leading" constant="20" id="SMC-Out-Title-Leading"/>
+                                                <constraint firstItem="SMC-Out-Title" firstAttribute="centerY" secondItem="SMC-Out-Cell-Content" secondAttribute="centerY" id="SMC-Out-Title-CenterY"/>
+                                                <constraint firstItem="SMC-Out-Value" firstAttribute="leading" secondItem="SMC-Out-Title" secondAttribute="trailing" constant="12" id="SMC-Out-Value-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="SMC-Out-Value" secondAttribute="trailing" constant="20" id="SMC-Out-Value-Trailing"/>
+                                                <constraint firstItem="SMC-Out-Value" firstAttribute="centerY" secondItem="SMC-Out-Cell-Content" secondAttribute="centerY" id="SMC-Out-Value-CenterY"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="titleLabel" destination="SMC-Out-Title" id="SMC-Out-Title-Outlet"/>
+                                            <outlet property="valueTextField" destination="SMC-Out-Value" id="SMC-Out-Value-Outlet"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="SMC-Fit-Cell">
+                                        <rect key="frame" x="0.0" y="427" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="SMC-Fit-Cell" id="SMC-Fit-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="フィットモード" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SMC-Fit-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="SMC-Fit-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="SMC-Fit-Segmented">
+                                                    <rect key="frame" x="154" y="6.5" width="201" height="32"/>
+                                                    <segments>
+                                                        <segment title="contain"/>
+                                                        <segment title="cover"/>
+                                                    </segments>
+                                                </segmentedControl>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="SMC-Fit-Title" firstAttribute="leading" secondItem="SMC-Fit-Cell-Content" secondAttribute="leading" constant="20" id="SMC-Fit-Title-Leading"/>
+                                                <constraint firstItem="SMC-Fit-Title" firstAttribute="centerY" secondItem="SMC-Fit-Cell-Content" secondAttribute="centerY" id="SMC-Fit-Title-CenterY"/>
+                                                <constraint firstItem="SMC-Fit-Segmented" firstAttribute="leading" secondItem="SMC-Fit-Title" secondAttribute="trailing" constant="12" id="SMC-Fit-Segmented-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="SMC-Fit-Segmented" secondAttribute="trailing" constant="20" id="SMC-Fit-Segmented-Trailing"/>
+                                                <constraint firstItem="SMC-Fit-Segmented" firstAttribute="centerY" secondItem="SMC-Fit-Cell-Content" secondAttribute="centerY" id="SMC-Fit-Segmented-CenterY"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
@@ -365,6 +468,8 @@
                     <navigationItem key="navigationItem" title="サイマルキャスト" id="n9f-bV-9X1"/>
 	                    <connections>
 	                        <outlet property="cameraEnabledOnConnectSegmentedControl" destination="rvR-7R-0On" id="3KP-wL-PCX"/>
+	                        <outlet property="cameraFitModeSegmentedControl" destination="SMC-Fit-Segmented" id="SMC-Fit-Outlet"/>
+	                        <outlet property="cameraResolutionPickerCell" destination="SMC-Res-Cell" id="SMC-Res-Outlet"/>
 	                        <outlet property="microphoneEnabledOnConnectSegmentedControl" destination="mSc-Sc-Mic" id="mOu-Sc-Mic"/>
 	                        <outlet property="channelIdTextField" destination="ShA-Zi-CkT" id="FYM-h6-rVG"/>
 	                        <outlet property="dataChannelSignalingSegmentedControl" destination="Yin-69-X2b" id="QVt-3j-ztI"/>
@@ -373,6 +478,7 @@
 	                        <outlet property="simulcastRequestRidSegmentedControl" destination="d7C-wH-w61" id="5T2-Ym-WhE"/>
                         <outlet property="videoBitRatePickerCell" destination="ubp-Ic-GE0" id="zzH-QH-NHn"/>
                         <outlet property="videoCodecSegmentedControl" destination="jHA-3S-8CN" id="ftz-Zn-7Ji"/>
+                        <outlet property="videoOutputSizePickerCell" destination="SMC-Out-Cell" id="SMC-Out-Outlet"/>
                         <segue destination="iOn-KG-Rc0" kind="show" identifier="Connect" id="fwL-7C-azF"/>
                     </connections>
                 </tableViewController>

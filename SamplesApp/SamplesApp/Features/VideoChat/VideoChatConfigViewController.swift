@@ -31,6 +31,15 @@ class VideoChatConfigViewController: UITableViewController {
   /// 映像ビットレートを選択するためのセルです。
   @IBOutlet var videoBitRatePickerCell: VideoBitRatePickerTableViewCell!
 
+  /// カメラの解像度を選択するためのセルです。
+  @IBOutlet var cameraResolutionPickerCell: CameraResolutionPickerTableViewCell!
+
+  /// 映像出力サイズを選択するためのセルです。
+  @IBOutlet var videoOutputSizePickerCell: VideoOutputSizePickerTableViewCell!
+
+  /// フィットモードを選択するためのコントロールです。
+  @IBOutlet var cameraFitModeSegmentedControl: UISegmentedControl!
+
   /// 接続時のカメラ有効設定を切り替えるためのコントロールです。
   @IBOutlet var cameraEnabledOnConnectSegmentedControl: UISegmentedControl!
 
@@ -84,9 +93,20 @@ class VideoChatConfigViewController: UITableViewController {
     // まず最初にタップされた行の選択状態を解除します。
     tableView.deselectRow(at: indexPath, animated: true)
 
-    if indexPath.section == 1, indexPath.row == 1 {
-      videoBitRatePickerCell.focusPicker()
-      return
+    if indexPath.section == 1 {
+      switch indexPath.row {
+      case 1:
+        videoBitRatePickerCell.focusPicker()
+        return
+      case 4:
+        cameraResolutionPickerCell.focusPicker()
+        return
+      case 5:
+        videoOutputSizePickerCell.focusPicker()
+        return
+      default:
+        break
+      }
     }
 
     // 選択された行が「接続」ボタンでない限り無視します。
@@ -215,6 +235,22 @@ class VideoChatConfigViewController: UITableViewController {
       cameraEnabledOnConnectSegmentedControl.selectedSegmentIndex == 0
     // カメラ自体は後から有効化できるよう、cameraSettings.isEnabled は常に true にします。
     configuration.cameraSettings.isEnabled = true
+    // 解像度はカメラの取得フォーマット、映像出力サイズは送信するフレームのサイズを指定します。
+    configuration.cameraSettings.resolution = cameraResolutionPickerCell.selectedResolution
+    // 映像出力サイズを指定しない場合は width / height を未指定のままにします。
+    if let outputSize = videoOutputSizePickerCell.selectedOutputSize {
+      configuration.cameraSettings.width = outputSize.width
+      configuration.cameraSettings.height = outputSize.height
+    }
+    // フィットモードは映像出力サイズを指定したときだけ使われます。
+    switch cameraFitModeSegmentedControl.selectedSegmentIndex {
+    case 0:
+      configuration.cameraSettings.fitMode = .contain
+    case 1:
+      configuration.cameraSettings.fitMode = .cover
+    default:
+      fatalError()
+    }
 
     // 開始時マイク有効の入力値を configuration に渡します
     configuration.initialMicrophoneEnabled =

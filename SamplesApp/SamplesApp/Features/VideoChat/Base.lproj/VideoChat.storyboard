@@ -27,7 +27,7 @@
         <scene sceneID="dP0-qG-ZjG">
             <objects>
                 <tableViewController id="XQ9-0y-Y6c" customClass="VideoChatConfigViewController" customModule="SamplesApp" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="18" sectionFooterHeight="18" id="ctw-eU-DZo">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="18" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="ctw-eU-DZo">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
@@ -98,7 +98,7 @@
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
-                            <tableViewSection headerTitle="配信設定" footerTitle="使用するビデオコーデックを選択します。" id="fXu-bU-AWH">
+                            <tableViewSection headerTitle="配信設定" footerTitle="使用するビデオコーデックを選択します。解像度はカメラの取得フォーマット、映像出力サイズは送信するフレームのサイズです。フィットモードは映像出力サイズを指定したときだけ使われます。" id="fXu-bU-AWH">
                                 <cells>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="KG5-jM-cSB">
                                         <rect key="frame" x="0.0" y="163" width="375" height="44"/>
@@ -226,6 +226,109 @@
                                                 <constraint firstItem="mLb-0n-Mic" firstAttribute="centerY" secondItem="mCv-0n-Mic" secondAttribute="centerY" id="mCy-0n-Mic"/>
                                                 <constraint firstItem="mLb-0n-Mic" firstAttribute="top" secondItem="mCv-0n-Mic" secondAttribute="top" id="mTp-0n-Mic"/>
                                                 <constraint firstItem="mSc-0n-Mic" firstAttribute="centerY" secondItem="mCv-0n-Mic" secondAttribute="centerY" id="mSy-0n-Mic"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="VCC-Res-Cell" customClass="CameraResolutionPickerTableViewCell" customModule="SamplesApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="339" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="VCC-Res-Cell" id="VCC-Res-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="解像度" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VCC-Res-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="VCC-Res-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" placeholder="hd720p (1280x720)" textAlignment="right" minimumFontSize="12" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VCC-Res-Value">
+                                                    <rect key="frame" x="154" y="11" width="201" height="22"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="VCC-Res-Title" firstAttribute="leading" secondItem="VCC-Res-Cell-Content" secondAttribute="leading" constant="20" id="VCC-Res-Title-Leading"/>
+                                                <constraint firstItem="VCC-Res-Title" firstAttribute="centerY" secondItem="VCC-Res-Cell-Content" secondAttribute="centerY" id="VCC-Res-Title-CenterY"/>
+                                                <constraint firstItem="VCC-Res-Value" firstAttribute="leading" secondItem="VCC-Res-Title" secondAttribute="trailing" constant="12" id="VCC-Res-Value-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="VCC-Res-Value" secondAttribute="trailing" constant="20" id="VCC-Res-Value-Trailing"/>
+                                                <constraint firstItem="VCC-Res-Value" firstAttribute="centerY" secondItem="VCC-Res-Cell-Content" secondAttribute="centerY" id="VCC-Res-Value-CenterY"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="titleLabel" destination="VCC-Res-Title" id="VCC-Res-Title-Outlet"/>
+                                            <outlet property="valueTextField" destination="VCC-Res-Value" id="VCC-Res-Value-Outlet"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="VCC-Out-Cell" customClass="VideoOutputSizePickerTableViewCell" customModule="SamplesApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="383" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="VCC-Out-Cell" id="VCC-Out-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="映像出力サイズ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VCC-Out-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="VCC-Out-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" placeholder="指定しない" textAlignment="right" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="VCC-Out-Value">
+                                                    <rect key="frame" x="154" y="11" width="201" height="22"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="VCC-Out-Title" firstAttribute="leading" secondItem="VCC-Out-Cell-Content" secondAttribute="leading" constant="20" id="VCC-Out-Title-Leading"/>
+                                                <constraint firstItem="VCC-Out-Title" firstAttribute="centerY" secondItem="VCC-Out-Cell-Content" secondAttribute="centerY" id="VCC-Out-Title-CenterY"/>
+                                                <constraint firstItem="VCC-Out-Value" firstAttribute="leading" secondItem="VCC-Out-Title" secondAttribute="trailing" constant="12" id="VCC-Out-Value-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="VCC-Out-Value" secondAttribute="trailing" constant="20" id="VCC-Out-Value-Trailing"/>
+                                                <constraint firstItem="VCC-Out-Value" firstAttribute="centerY" secondItem="VCC-Out-Cell-Content" secondAttribute="centerY" id="VCC-Out-Value-CenterY"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="titleLabel" destination="VCC-Out-Title" id="VCC-Out-Title-Outlet"/>
+                                            <outlet property="valueTextField" destination="VCC-Out-Value" id="VCC-Out-Value-Outlet"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="VCC-Fit-Cell">
+                                        <rect key="frame" x="0.0" y="427" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="VCC-Fit-Cell" id="VCC-Fit-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="フィットモード" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VCC-Fit-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="VCC-Fit-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="VCC-Fit-Segmented">
+                                                    <rect key="frame" x="154" y="6.5" width="201" height="32"/>
+                                                    <segments>
+                                                        <segment title="contain"/>
+                                                        <segment title="cover"/>
+                                                    </segments>
+                                                </segmentedControl>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="VCC-Fit-Title" firstAttribute="leading" secondItem="VCC-Fit-Cell-Content" secondAttribute="leading" constant="20" id="VCC-Fit-Title-Leading"/>
+                                                <constraint firstItem="VCC-Fit-Title" firstAttribute="centerY" secondItem="VCC-Fit-Cell-Content" secondAttribute="centerY" id="VCC-Fit-Title-CenterY"/>
+                                                <constraint firstItem="VCC-Fit-Segmented" firstAttribute="leading" secondItem="VCC-Fit-Title" secondAttribute="trailing" constant="12" id="VCC-Fit-Segmented-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="VCC-Fit-Segmented" secondAttribute="trailing" constant="20" id="VCC-Fit-Segmented-Trailing"/>
+                                                <constraint firstItem="VCC-Fit-Segmented" firstAttribute="centerY" secondItem="VCC-Fit-Cell-Content" secondAttribute="centerY" id="VCC-Fit-Segmented-CenterY"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
@@ -622,6 +725,8 @@
 	                    <connections>
 	                        <outlet property="av1ProfileSegmentedControl" destination="Dr3-pY-7YN" id="L8b-ua-igw"/>
 	                        <outlet property="cameraEnabledOnConnectSegmentedControl" destination="nwx-wg-dwz" id="ckW-4D-dkv"/>
+	                        <outlet property="cameraFitModeSegmentedControl" destination="VCC-Fit-Segmented" id="VCC-Fit-Outlet"/>
+	                        <outlet property="cameraResolutionPickerCell" destination="VCC-Res-Cell" id="VCC-Res-Outlet"/>
 	                        <outlet property="microphoneEnabledOnConnectSegmentedControl" destination="mSc-0n-Mic" id="mOu-0n-Mic"/>
 	                        <outlet property="channelIdTextField" destination="ShA-Zi-CkT" id="FYM-h6-rVG"/>
 	                        <outlet property="dataChannelSignalingSegmentedControl" destination="0J6-my-JRG" id="yFu-Fl-Kqh"/>
@@ -630,6 +735,7 @@
 	                        <outlet property="roleSegmentedControl" destination="VCC-Role-Segmented" id="VCC-Role-Outlet"/>
                         <outlet property="videoBitRatePickerCell" destination="5h9-Ze-g2f" id="Gje-8A-cqW"/>
                         <outlet property="videoCodecSegmentedControl" destination="jHA-3S-8CN" id="ftz-Zn-7Ji"/>
+                        <outlet property="videoOutputSizePickerCell" destination="VCC-Out-Cell" id="VCC-Out-Outlet"/>
                         <outlet property="h265ParamsEnabledSegmentedControl" destination="H54-en-0AA" id="H5P-en-0AA"/>
                         <outlet property="h265ProfileIdSegmentedControl" destination="H5F-pi-0BB" id="H5Q-pi-0BB"/>
                         <outlet property="h265LevelIdSegmentedControl" destination="H6F-li-0CC" id="H6Q-li-0CC"/>
