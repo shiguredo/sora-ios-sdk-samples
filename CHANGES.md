@@ -11,6 +11,11 @@
 
 ## develop
 
+- [ADD] VideoChat、Simulcast、Spotlight サンプルでカメラの解像度、映像出力サイズ、フィットモードを選択できるようにする
+  - 解像度はカメラの取得フォーマット、映像出力サイズは送信するフレームのサイズを指定する
+  - フィットモードは contain / cover を選択できる
+  - Simulcast、Spotlight の「映像コーデック」セクション名を「配信設定」に変更する
+  - @t-miya
 - [UPDATE] Sora iOS SDK を 2027.1.0-canary.1 に上げる
   - @t-miya
 - [FIX] ScreenCast サンプルで配信中にサンプル画面を閉じても配信が切断されない不具合を修正する

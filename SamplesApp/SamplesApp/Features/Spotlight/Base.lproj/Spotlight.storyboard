@@ -27,7 +27,7 @@
         <scene sceneID="dP0-qG-ZjG">
             <objects>
                 <tableViewController id="XQ9-0y-Y6c" customClass="SpotlightConfigViewController" customModule="SamplesApp" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="18" sectionFooterHeight="18" id="ctw-eU-DZo">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="18" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="ctw-eU-DZo">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
@@ -98,7 +98,7 @@
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
-                            <tableViewSection headerTitle="映像コーデック" footerTitle="使用する映像コーデックを選択します。" id="fXu-bU-AWH">
+                            <tableViewSection headerTitle="配信設定" footerTitle="使用する映像コーデックを選択します。解像度はカメラの取得フォーマット、映像出力サイズは送信するフレームのサイズです。フィットモードは映像出力サイズを指定したときだけ使われます。" id="fXu-bU-AWH">
                                 <cells>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="KG5-jM-cSB">
                                         <rect key="frame" x="0.0" y="163" width="375" height="44"/>
@@ -224,6 +224,109 @@
                                                 <constraint firstItem="mSc-Sp-Mic" firstAttribute="centerY" secondItem="mCv-Sp-Mic" secondAttribute="centerY" id="mSy-Sp-Mic"/>
                                                 <constraint firstItem="mLb-Sp-Mic" firstAttribute="centerY" secondItem="mCv-Sp-Mic" secondAttribute="centerY" id="mCy-Sp-Mic"/>
                                                 <constraint firstAttribute="trailingMargin" secondItem="mSc-Sp-Mic" secondAttribute="trailing" id="mTr-Sp-Mic"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="SPL-Res-Cell" customClass="CameraResolutionPickerTableViewCell" customModule="SamplesApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="339" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="SPL-Res-Cell" id="SPL-Res-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="解像度" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SPL-Res-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="SPL-Res-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" placeholder="hd720p (1280x720)" textAlignment="right" minimumFontSize="12" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SPL-Res-Value">
+                                                    <rect key="frame" x="154" y="11" width="201" height="22"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="SPL-Res-Title" firstAttribute="leading" secondItem="SPL-Res-Cell-Content" secondAttribute="leading" constant="20" id="SPL-Res-Title-Leading"/>
+                                                <constraint firstItem="SPL-Res-Title" firstAttribute="centerY" secondItem="SPL-Res-Cell-Content" secondAttribute="centerY" id="SPL-Res-Title-CenterY"/>
+                                                <constraint firstItem="SPL-Res-Value" firstAttribute="leading" secondItem="SPL-Res-Title" secondAttribute="trailing" constant="12" id="SPL-Res-Value-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="SPL-Res-Value" secondAttribute="trailing" constant="20" id="SPL-Res-Value-Trailing"/>
+                                                <constraint firstItem="SPL-Res-Value" firstAttribute="centerY" secondItem="SPL-Res-Cell-Content" secondAttribute="centerY" id="SPL-Res-Value-CenterY"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="titleLabel" destination="SPL-Res-Title" id="SPL-Res-Title-Outlet"/>
+                                            <outlet property="valueTextField" destination="SPL-Res-Value" id="SPL-Res-Value-Outlet"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="SPL-Out-Cell" customClass="VideoOutputSizePickerTableViewCell" customModule="SamplesApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="383" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="SPL-Out-Cell" id="SPL-Out-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="映像出力サイズ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SPL-Out-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="SPL-Out-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" placeholder="指定しない" textAlignment="right" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="SPL-Out-Value">
+                                                    <rect key="frame" x="154" y="11" width="201" height="22"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="SPL-Out-Title" firstAttribute="leading" secondItem="SPL-Out-Cell-Content" secondAttribute="leading" constant="20" id="SPL-Out-Title-Leading"/>
+                                                <constraint firstItem="SPL-Out-Title" firstAttribute="centerY" secondItem="SPL-Out-Cell-Content" secondAttribute="centerY" id="SPL-Out-Title-CenterY"/>
+                                                <constraint firstItem="SPL-Out-Value" firstAttribute="leading" secondItem="SPL-Out-Title" secondAttribute="trailing" constant="12" id="SPL-Out-Value-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="SPL-Out-Value" secondAttribute="trailing" constant="20" id="SPL-Out-Value-Trailing"/>
+                                                <constraint firstItem="SPL-Out-Value" firstAttribute="centerY" secondItem="SPL-Out-Cell-Content" secondAttribute="centerY" id="SPL-Out-Value-CenterY"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="titleLabel" destination="SPL-Out-Title" id="SPL-Out-Title-Outlet"/>
+                                            <outlet property="valueTextField" destination="SPL-Out-Value" id="SPL-Out-Value-Outlet"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="SPL-Fit-Cell">
+                                        <rect key="frame" x="0.0" y="427" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="SPL-Fit-Cell" id="SPL-Fit-Cell-Content">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="フィットモード" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SPL-Fit-Title">
+                                                    <rect key="frame" x="20" y="11.5" width="122" height="21"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="122" id="SPL-Fit-Title-Width"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="SPL-Fit-Segmented">
+                                                    <rect key="frame" x="154" y="6.5" width="201" height="32"/>
+                                                    <segments>
+                                                        <segment title="contain"/>
+                                                        <segment title="cover"/>
+                                                    </segments>
+                                                </segmentedControl>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="SPL-Fit-Title" firstAttribute="leading" secondItem="SPL-Fit-Cell-Content" secondAttribute="leading" constant="20" id="SPL-Fit-Title-Leading"/>
+                                                <constraint firstItem="SPL-Fit-Title" firstAttribute="centerY" secondItem="SPL-Fit-Cell-Content" secondAttribute="centerY" id="SPL-Fit-Title-CenterY"/>
+                                                <constraint firstItem="SPL-Fit-Segmented" firstAttribute="leading" secondItem="SPL-Fit-Title" secondAttribute="trailing" constant="12" id="SPL-Fit-Segmented-Leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="SPL-Fit-Segmented" secondAttribute="trailing" constant="20" id="SPL-Fit-Segmented-Trailing"/>
+                                                <constraint firstItem="SPL-Fit-Segmented" firstAttribute="centerY" secondItem="SPL-Fit-Cell-Content" secondAttribute="centerY" id="SPL-Fit-Segmented-CenterY"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
@@ -490,10 +593,13 @@
 	                        <outlet property="spotlightNumberSegmentedControl" destination="d7C-wH-w61" id="Be1-cJ-j36"/>
 	                        <outlet property="spotlightUnfocusRidSegmentedControl" destination="cWJ-SD-e0P" id="akT-r2-u51"/>
 	                        <outlet property="cameraEnabledOnConnectSegmentedControl" destination="o3o-I9-L1M" id="RWJ-Rx-AW9"/>
+	                        <outlet property="cameraFitModeSegmentedControl" destination="SPL-Fit-Segmented" id="SPL-Fit-Outlet"/>
+	                        <outlet property="cameraResolutionPickerCell" destination="SPL-Res-Cell" id="SPL-Res-Outlet"/>
 	                        <outlet property="microphoneEnabledOnConnectSegmentedControl" destination="mSc-Sp-Mic" id="mOu-Sp-Mic"/>
 	                        <outlet property="roleSegmentedControl" destination="SPL-Role-Segmented" id="SPL-Role-Outlet"/>
 	                        <outlet property="videoBitRatePickerCell" destination="iCB-yx-RbE" id="GfV-wC-a9B"/>
 	                        <outlet property="videoCodecSegmentedControl" destination="jHA-3S-8CN" id="ftz-Zn-7Ji"/>
+	                        <outlet property="videoOutputSizePickerCell" destination="SPL-Out-Cell" id="SPL-Out-Outlet"/>
 	                        <segue destination="iOn-KG-Rc0" kind="show" identifier="Connect" id="fwL-7C-azF"/>
 	                    </connections>
                 </tableViewController>
